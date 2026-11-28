@@ -432,6 +432,9 @@
   .work-video figcaption { margin: 8px 0 0; display: flex; flex-wrap: wrap; justify-content: space-between;
                            gap: 4px 16px; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
   .work-video figcaption b { color: var(--ink); font-weight: 700; letter-spacing: .02em; }
+  .work-video-pair { margin: 16px 0 0; max-width: 76ch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .work-video-pair .work-video { margin: 0; max-width: none; }
+  @media (max-width: 720px) { .work-video-pair { grid-template-columns: 1fr; } }
   .xp-figure { margin: 13px 0 0; max-width: 46ch; }
   .xp-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--hair); }
   .xp-figure figcaption { margin: 7px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
@@ -836,6 +839,37 @@
               <time>2026-11</time>
             </div>
           </li>
+          <li class="work">
+            <span class="work-no">15</span>
+            <div class="work-body">
+              <h3 class="work-title">3D 立体书科普视频自动化 Skill（《地球科学漫谈》）</h3>
+              <p class="work-meta-line">独立设计 · Three.js + Puppeteer + FFmpeg + 16 轨 CC0 声景 · 已量产 5 期 · 跨模型复刻至 DeepSeek · 2026-11</p>
+              <p class="work-text">针对科普视频制作成本高、画风难统一的痛点，沉淀端到端 3D 立体书科普视频生产 Skill：覆盖跨页剧本、程序化纸艺 3D 场景、WebGL 破页上浮防穿模、Catmull-Rom 摇臂特写运镜、-16 LUFS 声景混音与自动抽帧质检，实现完全离线、零生图配额依赖的稳定产出。基于同一套 Skill 已量产《地球科学漫谈》EP.01–EP.05 共 5 期 1080p 30fps 完整短片，并将整套规范复刻至 DeepSeek 跑通成片，验证工作流的标准化与跨模型可复用性。</p>
+              <div class="work-video-pair">
+                <figure class="work-video">
+                  <video controls preload="none" playsinline width="1280" height="720"
+                         poster="assets/video/earth-popup-gemini-poster.webp">
+                    <source src="assets/video/earth-popup-gemini.mp4" type="video/mp4">
+                    你的浏览器不支持内嵌视频，可<a href="assets/video/earth-popup-gemini.mp4">直接打开 Gemini 版成片</a>。
+                  </video>
+                  <figcaption><b>Gemini 产出 · EP.05《撒哈拉沙尘如何养活亚马逊》</b><span>01:48 · 10.6 MB</span></figcaption>
+                </figure>
+                <figure class="work-video">
+                  <video controls preload="none" playsinline width="1280" height="720"
+                         poster="assets/video/earth-popup-deepseek-poster.webp">
+                    <source src="assets/video/earth-popup-deepseek.mp4" type="video/mp4">
+                    你的浏览器不支持内嵌视频，可<a href="assets/video/earth-popup-deepseek.mp4">直接打开 DeepSeek 版成片</a>。
+                  </video>
+                  <figcaption><b>DeepSeek 复刻 · EP.02《假如地球停止自转 24 小时》</b><span>01:41 · 8.3 MB</span></figcaption>
+                </figure>
+              </div>
+              <p class="work-note">同一套 Skill 跨模型复刻对比：左侧为 Gemini 原生工作流产出，右侧为迁移至 DeepSeek 后的独立复刻成片，画风、翻页防穿模与声景标准保持一致。</p>
+            </div>
+            <div class="work-meta">
+              <span class="tag">AI Skill</span>
+              <time>2026-11</time>
+            </div>
+          </li>
         </ol>
       </div>
     </section>
@@ -1103,7 +1137,8 @@
         '原创 AI 歌曲《铅字山河》——「党报里的中国」三等奖：用新工具表达老主题',
         '英语短片《The Hot-Dry Noodle Index》——「外研社·国才杯」湖北省决赛铜奖，本人剪辑',
         '个人公众号「围坐闲谈」6 篇署名文章，单篇最高阅读 1 万＋',
-        '抖音 AI 视频系列「四大天王 VS 畸王龙」6 集——账号「Ray.」粉丝 3 → 3,207、系列播放 328.1 万、单条最高播放 221.0 万（截至 2026-11-28，仍在增长）'
+        '抖音 AI 视频系列「四大天王 VS 畸王龙」6 集——账号「Ray.」粉丝 3 → 3,207、系列播放 328.1 万、单条最高播放 221.0 万（截至 2026-11-28，仍在增长）',
+        '3D 立体书科普视频自动化 Skill（《地球科学漫谈》）——Three.js + Puppeteer + FFmpeg 离线量产 5 期 1080p 短片，并在 DeepSeek 复刻验证跨模型复用'
       ]
     },
     organize: {
