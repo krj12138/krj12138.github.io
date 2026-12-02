@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>广电求职助手 · JD 匹配与职业导航</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="no-print">
+    <!-- 顶部杂志报头导航 -->
+    <header class="topbar">
+      <div class="masthead-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="topbar-inner">
+        <div class="brand-box">
+          <span class="brand-title">广电求职助手</span>
+          <span class="brand-badge">RTV CAREER COMPASS · EDITION 2026</span>
+        </div>
+        <nav class="nav-tabs" aria-label="功能切换">
+          <button class="nav-btn active" data-tab="tab-jd" data-channel="jd" onclick="RTVApp.switchTab('tab-jd')">01 匹配评分</button>
+          <button class="nav-btn" data-tab="tab-map" data-channel="map" onclick="RTVApp.switchTab('tab-map')">02 能力地图</button>
+          <button class="nav-btn" data-tab="tab-rec" data-channel="rec" onclick="RTVApp.switchTab('tab-rec')">03 岗位推荐</button>
+          <button class="nav-btn" data-tab="tab-exp" data-channel="exp" onclick="RTVApp.switchTab('tab-exp')">04 经历档案</button>
+        </nav>
+        <button class="status-pill" id="nav-exp-pill" onclick="RTVApp.switchTab('tab-exp')">
+          经历库 <strong id="nav-exp-count">0</strong> 条 · 管理
+        </button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- ==================== TAB 1: 粘贴 JD 评分 ==================== -->
+      <section id="tab-jd" data-channel="jd" class="tab-panel active">
+        <div class="page-head">
+          <div class="section-kicker">CHAPTER 01 / JD EVALUATION</div>
+          <h1>粘贴 JD 匹配评分</h1>
+          <p class="sub">完全在浏览器本地运行，不上传 JD 也不联网。客观评估经历与岗位契合度、拆解学历与届别门槛，并即时排版定制 A4 简历与开场话术。</p>
+        </div>
+
+        <div id="jd-empty-guide" class="banner guide hidden">
+          <div>
+            <strong>尚未建立个人经历库：</strong>当前分析仍可为你解析「学历 / 届别门槛与岗位要求」，导入或填写经历后即可计算能力匹配分并生成简历。
+          </div>
+          <div class="row" style="margin-top:0">
+            <button class="btn sm" onclick="RTVApp.loadSampleAndNotify()">载入广电同学示例体验</button>
+            <button class="btn sm ghost" onclick="RTVApp.openImportModal()">粘贴简历快速导入</button>
+            <button class="btn sm ghost" onclick="RTVApp.switchTab('tab-exp')">手动填写经历</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2><span class="no">01</span>输入目标公司与 JD 原文</h2>
+            <div class="row" style="margin-top:0">
+              <select id="jd-sample-select" style="width:auto;min-width:210px;padding:6px 4px;font-size:13px" onchange="RTVApp.fillSampleJD(this.value)">
+                <option value="">试测典型岗位 JD…</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid2">
+            <div>
+              <label for="jd-company">公司名（可选，自动匹配品牌色）</label>
+              <input id="jd-company" type="text" placeholder="例如：快手、字节跳动、小红书、芒果TV">
+            </div>
+            <div>
+              <label for="jd-role">岗位名（可选）</label>
+              <input id="jd-role" type="text" placeholder="例如：短视频编导 / AIGC 内容产品实习">
+            </div>
+          </div>
+          <label for="jd-text">JD 原文</label>
+          <textarea id="jd-text" placeholder="把招聘页面上的「岗位职责 + 任职要求」整段粘贴进来（至少 30 字）"></textarea>
+          <div class="row">
+            <button class="btn primary-cta" id="btn-analyze" onclick="RTVApp.runAnalyze()">开始匹配分析 →</button>
+            <button class="btn ghost" onclick="RTVApp.clearJDForm()">清空输入</button>
+            <span class="hint">基于经历标题、标签、正文与 15 组广电行业同义词匹配，全部规则透明可核对。</span>
+          </div>
+          <div id="jd-err" class="err hidden"></div>
+        </div>
+
+        <div id="jd-analysis-wrap" class="hidden">
+          <div id="jd-quality-warn" class="banner warn hidden"></div>
+
+          <div class="card">
+            <h2><span class="no">02</span>匹配评分与门槛判断</h2>
+            <div class="score-box">
+              <div class="mblock">
+                <div class="mlabel">能力匹配</div>
+                <div class="score" id="jd-score">—<small>/100</small></div>
+              </div>
+              <div class="mblock">
+                <div class="mlabel">硬性门槛（按你的档案判定）</div>
+                <div class="gate neutral" id="jd-gate">—</div>
+              </div>
+            </div>
+            <div class="bar"><i id="jd-bar" style="width:0%"></i></div>
+            <div class="conclusion" id="jd-conclusion">—</div>
+
+            <div class="block hidden" id="jd-pos-block">
+              <h3>利好信号</h3>
+              <div class="tags" id="jd-pos"></div>
+            </div>
+
+            <div class="block">
+              <h3>命中关键词</h3>
+              <div class="tags" id="jd-hits"></div>
+            </div>
+
+            <div class="block hidden" id="jd-miss-block">
+              <h3>JD 要求但你经历里暂无明显证据（及补充建议）</h3>
+              <div class="tags" id="jd-misses"></div>
+              <div class="miss-tips" id="jd-miss-tips"></div>
+            </div>
+
+            <div class="block hidden" id="jd-risk-block">
+              <h3>风险与门槛提示</h3>
+              <div id="jd-risks"></div>
+            </div>
+          </div>
+
+          <div class="card" id="jd-modules-card">
+            <div class="card-head">
+              <h2><span class="no">03</span>经历模块排序与勾选</h2>
+              <span class="hint">用 ↑↓ 微调顺序或取消勾选，决定最终导出简历的呈现内容</span>
+            </div>
+            <div class="list" id="jd-modlist"></div>
+          </div>
+
+          <div class="card" id="jd-export-card">
+            <h2><span class="no">04</span>定制简历导出 &amp; BOSS 打招呼</h2>
+            <div class="row" style="margin-top:0">
+              <button class="btn" onclick="RTVApp.openResumePreview()">预览 / 打印单页 A4 简历 →</button>
+              <button class="btn ghost" onclick="RTVApp.downloadResumeHtml()">下载独立 HTML 简历</button>
+              <button class="btn warm" onclick="RTVApp.generateGreeting()">生成打招呼话术</button>
+            </div>
+            <div class="row" style="margin-top:14px">
+              <label for="greet-mode-select" style="margin:0">开头版本</label>
+              <select id="greet-mode-select" style="width:auto;min-width:210px;padding:6px 4px" onchange="RTVApp.generateGreeting()">
+                <option value="keywords">前10字优势关键词版</option>
+                <option value="standard">标准身份开头版</option>
+              </select>
+              <label for="greet-style-select" style="margin:0">话术岗型</label>
+              <select id="greet-style-select" style="width:auto;min-width:190px;padding:6px 4px" onchange="RTVApp.generateGreeting()">
+                <option value="">自动识别岗型</option>
+              </select>
+              <button class="btn sm ghost" onclick="RTVApp.switchGreetingOpener()">换个开头版本</button>
+              <span class="hint">前10字亮关键词抓HR眼球，总字数控制 150 字以内。</span>
+            </div>
+            <div id="greet-result" class="hidden" style="margin-top:16px">
+              <div class="hint" id="greet-meta" style="margin-bottom:8px"></div>
+              <textarea id="greet-text" style="min-height:115px"></textarea>
+              <div class="row" style="margin-top:10px">
+                <button class="btn sm ghost" onclick="RTVApp.copyGreeting()">一键复制话术</button>
+                <span class="hint" id="greet-count"></span>
+              </div>
+              <div id="greet-avoid" class="miss-tips" style="margin-top:12px"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2><span class="no">05</span>本地匹配历史（最近 20 条）</h2>
+            <button class="btn sm ghost" onclick="RTVApp.clearHistory()">清空历史</button>
+          </div>
+          <div id="jd-history"><span class="hint">还没有分析记录。</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: 岗位能力地图与积累指南 ==================== -->
+      <section id="tab-map" data-channel="map" class="tab-panel">
+        <div class="page-head">
+          <div class="section-kicker">CHAPTER 02 / COMPETENCY ATLAS</div>
+          <h1>广播电视学 · 目标岗位能力地图</h1>
+          <p class="sub">无需填写任何经历即可直接查阅。选择你想了解的方向，查看真实能力要求、避坑提醒与三阶段积累路径；填好经历后将自动对照已具备与待补充项。</p>
+        </div>
+
+        <div id="map-status-banner" class="banner info"></div>
+
+        <div class="card" style="padding:20px 24px">
+          <div class="grid2" style="margin-bottom:14px;align-items:end">
+            <div>
+              <label for="map-search">搜索岗位 / 关键词</label>
+              <input id="map-search" type="text" placeholder="输入如：短视频、AIGC、编导、记者、公关、用研、播客…" oninput="RTVApp.renderRoleMapList()">
+            </div>
+            <div class="hint" style="padding-bottom:6px">
+              覆盖 7 大方向 16 个广电对口与可迁移岗位（含互联网非技术大厂岗）。
+            </div>
+          </div>
+          <div class="chip-bar" id="map-category-chips"></div>
+        </div>
+
+        <div class="map-layout">
+          <aside class="role-sidebar" id="map-role-list" aria-label="岗位列表"></aside>
+          <div class="card" id="map-role-detail" style="margin-bottom:0"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: 根据已有经历推荐岗位 ==================== -->
+      <section id="tab-rec" data-channel="rec" class="tab-panel">
+        <div class="page-head">
+          <div class="section-kicker">CHAPTER 03 / ROLE DISCOVERY</div>
+          <h1>根据已有经历推荐岗位</h1>
+          <p class="sub">基于你的个人经历库与 16 个广电相关岗位的能力模型做交叉测算，找出最适合主投的方向和最值得优先补齐的短板。</p>
+        </div>
+
+        <div id="rec-empty-state" class="card hidden">
+          <h2>还没有可分析的经历</h2>
+          <p class="hint" style="font-size:14px">填写或导入 1 条以上校园项目、自媒体运营、媒体实习或课程作品经历后，系统就能为你自动排序最适配的岗位方向。</p>
+          <div class="row">
+            <button class="btn" onclick="RTVApp.loadSampleAndRecommend()">载入广电同学示例体验推荐 →</button>
+            <button class="btn ghost" onclick="RTVApp.openImportModal()">粘贴简历文本导入</button>
+            <button class="btn ghost" onclick="RTVApp.switchTab('tab-exp')">去手动添加经历</button>
+          </div>
+        </div>
+
+        <div id="rec-content" class="hidden">
+          <div class="banner info" id="rec-summary-banner"></div>
+          <div class="section-kicker" style="margin-bottom:14px">TOP 03 / PRIORITY RECOMMENDATIONS</div>
+          <div class="rec-grid" id="rec-top3"></div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>全部 16 个岗位匹配度总览</h2>
+              <span class="hint">点击任意岗位可直达「能力地图」查看详细积累建议</span>
+            </div>
+            <div id="rec-all-table"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: 我的经历与个人档案 ==================== -->
+      <section id="tab-exp" data-channel="exp" class="tab-panel">
+        <div class="page-head">
+          <div class="section-kicker">CHAPTER 04 / PERSONAL ARCHIVE</div>
+          <h1>我的经历库与个人档案</h1>
+          <p class="sub">所有数据仅保存在当前浏览器的 localStorage 中；支持一键导入导出 JSON 备份，换设备也能随时恢复。</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2><span class="no no-a">A</span>快捷操作与数据备份</h2>
+            <div class="row" style="margin-top:0">
+              <button class="btn sm" onclick="RTVApp.loadSampleAndNotify()">载入广电示例档案</button>
+              <button class="btn sm ghost" onclick="RTVApp.openImportModal()">粘贴简历文本导入</button>
+              <button class="btn sm ghost" onclick="RTVApp.exportDataJson()">导出 JSON 备份</button>
+              <button class="btn sm ghost" onclick="document.getElementById('import-json-file').click()">导入 JSON</button>
+              <input type="file" id="import-json-file" accept=".json,application/json" class="hidden" onchange="RTVApp.importDataJson(this)">
+              <button class="btn sm danger" onclick="RTVApp.resetAllData()">清空我的数据</button>
+            </div>
+          </div>
+          <p class="hint" style="margin:0">建议：如果是首次体验，可先点击「载入广电示例档案」感受完整流程，再逐步替换成你自己的经历；或直接「粘贴简历文本导入」自动拆成模块。</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2><span class="no no-b">B</span>个人基础档案（用于门槛判断、简历与打招呼）</h2>
+            <button class="btn sm" onclick="RTVApp.saveProfileFromForm()">保存档案</button>
+          </div>
+          <div class="grid4">
+            <div>
+              <label for="prof-name">姓名（简历展示用）</label>
+              <input id="prof-name" type="text" placeholder="例如：张同学">
+            </div>
+            <div>
+              <label for="prof-school">学校</label>
+              <input id="prof-school" type="text" placeholder="例如：华中科技大学">
+            </div>
+            <div>
+              <label for="prof-major">专业</label>
+              <input id="prof-major" type="text" placeholder="例如：广播电视学">
+            </div>
+            <div>
+              <label for="prof-degree">当前学历</label>
+              <select id="prof-degree">
+                <option value="本科在读">本科在读</option>
+                <option value="硕士在读">硕士在读</option>
+                <option value="本科应届/已毕业">本科应届/已毕业</option>
+                <option value="硕士应届/已毕业">硕士应届/已毕业</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid4">
+            <div>
+              <label for="prof-grad">毕业届别（如 2028）</label>
+              <input id="prof-grad" type="text" placeholder="2028">
+            </div>
+            <div>
+              <label for="prof-start">可到岗时间</label>
+              <input id="prof-start" type="text" placeholder="如：2027 年 1 月中旬 / 随时">
+            </div>
+            <div>
+              <label for="prof-days">每周可出勤（天）</label>
+              <input id="prof-days" type="number" min="1" max="7" value="4">
+            </div>
+            <div>
+              <label for="prof-months">可持续实习（月）</label>
+              <input id="prof-months" type="number" min="1" max="24" value="3">
+            </div>
+          </div>
+          <div class="grid3">
+            <div>
+              <label for="prof-phone">电话（仅本地简历用）</label>
+              <input id="prof-phone" type="text" placeholder="可选">
+            </div>
+            <div>
+              <label for="prof-email">邮箱（仅本地简历用）</label>
+              <input id="prof-email" type="text" placeholder="可选">
+            </div>
+            <div>
+              <label for="prof-city">城市 / 可赴城市</label>
+              <input id="prof-city" type="text" placeholder="例如：武汉 · 可赴北京/上海">
+            </div>
+          </div>
+          <div class="grid2" style="margin-bottom:0">
+            <div>
+              <label for="prof-rank">排名 / 辅修补充</label>
+              <input id="prof-rank" type="text" placeholder="例如：专业前 20% · 选修数字媒体课程">
+            </div>
+            <div>
+              <label for="prof-portfolio">作品集链接说明</label>
+              <input id="prof-portfolio" type="text" placeholder="例如：作品集链接 / B站主页">
+            </div>
+          </div>
+          <div class="grid2" style="margin-top:16px;margin-bottom:0">
+            <div>
+              <label for="prof-skills">技能特长（每行一条，格式「类别：描述」）</label>
+              <textarea id="prof-skills" style="min-height:95px" placeholder="视听制作：熟练使用 PR、剪映、达芬奇&#10;新媒体：熟悉小红书/公众号排版与数据复盘"></textarea>
+            </div>
+            <div>
+              <label for="prof-honors">荣誉奖项 / 社团组织（每行一条）</label>
+              <textarea id="prof-honors" style="min-height:95px" placeholder="大广赛省级三等奖&#10;校融媒体中心优秀编辑"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn" onclick="RTVApp.saveProfileFromForm()">保存个人档案</button>
+            <span class="hint" id="prof-save-msg"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2><span class="no no-c">C</span>我的经历模块（<span id="exp-list-count">0</span> 条）</h2>
+            <button class="btn sm" onclick="RTVApp.openExpModal()">+ 新增一条经历</button>
+          </div>
+          <div id="exp-list-wrap"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="editorial-footer">
+      <span>本地浏览器运行 · 零数据上传 · 广播电视学共享版</span>
+      <span>STYLEKIT EDITORIAL DESIGN SYSTEM</span>
+    </footer>
+  </div>
+
+  <!-- ==================== 弹层 1：新增/编辑经历 ==================== -->
+  <div id="modal-exp" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:760px">
+      <div class="modal-head">
+        <strong id="modal-exp-title">新增经历</strong>
+        <button class="btn sm ghost" onclick="RTVApp.closeModal('modal-exp')">关闭</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="exp-edit-id">
+        <div class="grid3">
+          <div>
+            <label for="exp-title">项目 / 实习 / 账号名称 *</label>
+            <input id="exp-title" type="text" placeholder="例如：校园抖音账号运营">
+          </div>
+          <div>
+            <label for="exp-role">担任角色 *</label>
+            <input id="exp-role" type="text" placeholder="例如：主创编导 &amp; 剪辑">
+          </div>
+          <div>
+            <label for="exp-time">起止时间</label>
+            <input id="exp-time" type="text" placeholder="例如：2026.03 – 至今">
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px">
+          <label for="exp-tags-input">关键词标签（用逗号分隔，也可点下方预设快速添加）</label>
+          <input id="exp-tags-input" type="text" placeholder="短视频, 剪辑, 内容运营, 数据复盘">
+          <div class="tag-picker" id="exp-tag-picker" style="margin-top:10px"></div>
+        </div>
+
+        <div style="margin-bottom:14px">
+          <label for="exp-bullets-long">详细成果要点（每行一条，用于 JD 深度匹配与简历完整展示，建议写清动作+数据）</label>
+          <textarea id="exp-bullets-long" style="min-height:110px" placeholder="独立负责账号选题策划与拍摄剪辑，累计发布 12 条视频，单条最高播放 15 万+&#10;根据完播率复盘优化前 3 秒钩子，互动率提升 25%"></textarea>
+        </div>
+
+        <div>
+          <label for="exp-bullets-short">精简版要点（可选，每行一条；留空则自动截取详细要点）</label>
+          <textarea id="exp-bullets-short" style="min-height:70px" placeholder="可选：单页简历空间紧张时优先展示这里的精简表达"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost" onclick="RTVApp.closeModal('modal-exp')">取消</button>
+        <button class="btn" onclick="RTVApp.saveExpFromModal()">保存这条经历</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹层 2：粘贴文本快速导入 ==================== -->
+  <div id="modal-import" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:720px">
+      <div class="modal-head">
+        <strong>粘贴简历文本 · 一键拆分成经历模块</strong>
+        <button class="btn sm ghost" onclick="RTVApp.closeModal('modal-import')">关闭</button>
+      </div>
+      <div class="modal-body">
+        <p class="hint" style="margin-top:0">把 Word/PDF 简历里的「实习/项目经历」直接复制粘进来（每段经历之间空一行，首行写项目名+时间，下面每行一条要点），工具会自动识别时间、拆分要点并自动打上广电技能标签。</p>
+        <textarea id="import-raw-text" style="min-height:220px" placeholder="示例：&#10;某融媒体中心实习记者 | 采编实习生  2026.07 - 2026.09&#10;- 独立采写 6 篇人物特写与城市热点新闻，3 篇阅读量破万&#10;- 现场拍摄并剪辑 5 条竖屏新闻短视频，发布至官方视频号&#10;&#10;学院官方微信公众号 | 主编  2025.09 - 2026.06&#10;- 策划撰写 15 篇推文并完成秀米排版，矩阵粉丝净增 1,000+"></textarea>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost" onclick="RTVApp.closeModal('modal-import')">取消</button>
+        <button class="btn ghost" onclick="RTVApp.importTextAsExperiences(false)">追加到已有经历</button>
+        <button class="btn" onclick="RTVApp.importTextAsExperiences(true)">替换当前经历库</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹层 3：A4 简历实时预览与导出 ==================== -->
+  <div id="modal-resume" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:940px">
+      <div class="modal-head">
+        <div>
+          <strong>定制单页 A4 简历预览</strong>
+          <span class="hint" id="resume-brand-origin" style="margin-left:8px"></span>
+        </div>
+        <div class="row" style="margin-top:0">
+          <label for="resume-color-picker" style="margin:0;font-size:11.5px">品牌色</label>
+          <input type="color" id="resume-color-picker" style="width:42px;height:30px" onchange="RTVApp.updateResumePreviewColor(this.value)">
+          <select id="resume-bullet-mode" style="width:auto;padding:4px 6px;font-size:12.5px" onchange="RTVApp.refreshResumePreview()">
+            <option value="auto">智能排版（前3条详版+其余简版）</option>
+            <option value="short">全部精简版（保单页）</option>
+            <option value="long">全部详版</option>
+          </select>
+          <button class="btn sm" onclick="RTVApp.printResume()">打印 / 另存为 PDF</button>
+          <button class="btn sm ghost" onclick="RTVApp.downloadResumeHtml()">下载 HTML</button>
+          <button class="btn sm ghost" onclick="RTVApp.closeModal('modal-resume')">关闭</button>
+        </div>
+      </div>
+      <div class="modal-body" style="background:var(--color-paper-alt)" id="resume-preview-container"></div>
+    </div>
+  </div>
+
+  <!-- 打印专用根节点 -->
+  <div id="print-resume-root"></div>
+
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/engine.js"></script>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>
