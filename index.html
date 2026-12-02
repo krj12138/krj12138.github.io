@@ -401,6 +401,12 @@
 
   /* works */
   .works { list-style: none; margin: 0; padding: 0; }
+  .work-group + .work-group { margin-top: clamp(38px, 5vw, 64px); }
+  .work-group-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 18px; padding-bottom: 12px; border-bottom: 1.5px solid var(--ink); }
+  .work-group-title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(19px, 1.9vw, 24px); line-height: 1.25; letter-spacing: -.01em; }
+  .work-group-title span { margin-right: 10px; font-family: var(--sans); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .work-group-meta { margin: 0; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .work-group .work:first-child { border-top: 0; }
   .work { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) 10rem; gap: clamp(12px, 2vw, 28px); padding: 26px 0 30px; border-top: 1px solid var(--hair); align-items: start; }
   .work:last-child { border-bottom: 1px solid var(--hair); }
   .work-no { font-size: 10.5px; letter-spacing: .14em; color: var(--muted); padding-top: .55em; font-variant-numeric: tabular-nums; }
@@ -601,297 +607,275 @@
             <div class="section-decor" data-shape="frame" aria-hidden="true"><canvas aria-hidden="true"></canvas></div>
           </div>
         </header>
-        <ol class="works">
-          <li class="work">
-            <span class="work-no">01</span>
-            <div class="work-body">
-              <h3 class="work-title">《再评祁连：没什么好委屈，补救遮掩不了错判》</h3>
-              <p class="work-meta-line">曹林教授公众号「吐槽青年博士」· 2026-10-11 发布 · 署名「吐槽青年出品 匡锐健」</p>
-              <p class="work-stat"><b>1.6 万+</b><span>公众号浏览量</span></p>
-              <p class="work-text">评祁连县腾学生宿舍安置游客事件。围绕当地「补救已到位、不必再苛责」的说法，逐条追问：被腾出来的是学生宿舍、成本落到了谁身上、为什么应急选项里总先动学生。文章从县内可用公共空间、应急方案与成本分担三条线展开，梳理「谁的成本」这一判断标准。</p>
-              <p class="work-note">推荐语 · 曹林：「有自己的背景调查视角」</p>
-              <p class="work-links"><a href="https://mp.weixin.qq.com/s/2GOHwMTH1j2Uz0FCnje7uA" target="_blank" rel="noopener noreferrer">WeChat 阅读原文 ↗</a></p>
-            </div>
-            <div class="work-meta">
-              <span class="tag">新闻评论</span>
-              <time>2026-10-11</time>
-            </div>
-          </li>
-          <li class="work">
-            <span class="work-no">02</span>
-            <div class="work-body">
-              <h3 class="work-title">《山月记》AIGC 短片</h3>
-              <p class="work-meta-line">14 分镜 · AI 生图 + AI 配音 + 人工剪辑 · 全流程独立完成</p>
-              <p class="work-text">从文学文本出发完成分镜设计，用 AI 工具生成视觉与声音，再以人工剪辑把控节奏与叙事。作品在技术与表达之间找到平衡，完成一次完整的「AI 辅助创作」实验。</p>
-              <figure class="work-video">
-                <video controls preload="none" playsinline width="1280" height="720"
-                       poster="assets/video/shanyueji-clip-poster.webp">
-                  <source src="assets/video/shanyueji-clip.mp4" type="video/mp4">
-                  你的浏览器不支持内嵌视频，可<a href="assets/video/shanyueji-clip.mp4">直接打开片段</a>。
-                </video>
-                <figcaption><b>片段节选 · 2:20</b><span>全片 7:45</span></figcaption>
-              </figure>
-              <p class="work-note">Award · 「AIGC For Future」全球挑战赛 — 二等奖（Second Prize）· 此前获亚太区三等奖</p>
-              
-            </div>
-            <div class="work-meta">
-              <span class="tag">AIGC 影像</span>
-              <time>—</time>
-            </div>
-          </li>
-          <li class="work">
-            <span class="work-no">03</span>
-            <div class="work-body">
-              <h3 class="work-title">AI 短剧《华科大故事》· 即梦短剧</h3>
-              <p class="work-meta-line">学生工作处 新闻中心 · 2026.11— · 参与第 6 集制作</p>
-              <p class="work-text">参与 AI 短剧《华科大故事》（即梦短剧）制作。</p>
-              <figure class="work-figure">
-                <img src="assets/xuegongchu-xinwen-zhongxin-still.webp"
-                     srcset="assets/xuegongchu-xinwen-zhongxin-still-800.webp 800w, assets/xuegongchu-xinwen-zhongxin-still.webp 1600w"
-                     sizes="(max-width: 860px) 92vw, 640px" width="1600" height="909"
-                     loading="lazy" decoding="async"
-                     alt="AI 短剧《华科大故事》第 6 集画面：人物眼镜上映出「在offer来临之」字样">
-                <figcaption>剧照 · AI 短剧《华科大故事》第 6 集 · 采访页面片段。作品参赛中，视频暂不公开。</figcaption>
-              </figure>
-            </div>
-            <div class="work-meta">
-              <span class="tag">AI 短剧</span>
-              <time>2026.11—</time>
-            </div>
-          </li>
-          <li class="work">
-            <span class="work-no">04</span>
-            <div class="work-body">
-              <h3 class="work-title">公众号「围坐闲谈」</h3>
-              <p class="work-meta-line">主理人 · 独立运营 · 2026.05—09 已发布署名文章 6 篇</p>
-              <p class="work-text">从零运营的个人公众号：独立完成选题、撰稿、排版与数据复盘，策划「开卷」文化观察与「折角」影视评论两个栏目，以真诚表达连接同龄人。</p>
-              <p class="work-note">6 篇系列署名文章 · 1万+ 单篇最高阅读</p>
-              <p class="work-links"><a href="https://mp.weixin.qq.com/" target="_blank" rel="noopener noreferrer">WeChat 公众号「围坐闲谈」 ↗</a></p>
-            </div>
-            <div class="work-meta">
-              <span class="tag">新媒体运营</span>
-              <time>2026.05—09</time>
-            </div>
-          </li>
-          <li class="work">
-            <span class="work-no">05</span>
-            <div class="work-body">
-              <h3 class="work-title">《7年5轮诉讼、176位船民：一张“便条”引发的拉锯战 | 红星深度》</h3>
-              <p class="work-meta-line">实习生署名 · 参与实地采访与素材收集 · 红星新闻深度频道 2026-04-10 刊发</p>
-              <p class="work-text">报道由红星新闻记者胡闲鹤采写，本人以实习生身份参与实地采访与素材收集，刊发后经腾讯新闻、上游新闻等多家转载。另外独立完成东湖游船收购纠纷、武汉纺织工人等现场采访。</p>
-              <figure class="work-figure work-figure--narrow">
-                <img src="assets/hongxing-depth-2026-04-10.webp" width="340" height="542"
-                     loading="lazy" decoding="async"
-                     alt="红星新闻深度频道 2026-04-10 报道版面截图，署名为红星新闻记者 胡闲鹤 / 实习生 吴润泽 匡锐健">
-                <figcaption>报道版面 · 红星新闻深度频道 2026-04-10</figcaption>
-              </figure>
-              
-              
-            </div>
-            <div class="work-meta">
-              <span class="tag">新闻采写</span>
-              <time>2026-04-10</time>
-            </div>
-          </li>
-          <li class="work">
-            <span class="work-no">06</span>
-            <div class="work-body">
-              <h3 class="work-title">特稿《褚志元》（采写中）</h3>
-              <p class="work-meta-line">新闻采写课特稿 · 2026.09—10 采写 · 独立采写 · 采访已完成，成稿中</p>
-              <p class="work-text">南昌起义首批女兵褚志元（1910—1940，江西高安人）人物特稿。独立完成史料考辨与采访提纲，电话采访高安党史地方志办与南昌八一起义纪念馆，并赴江西高安黄沙岗镇南山村走访褚氏族人与村中长者、赴南昌八一起义纪念馆实地采访。</p>
-              
-              
-            </div>
-            <div class="work-meta">
-              <span class="tag">人物特稿</span>
-              <time>2026.09—10</time>
-            </div>
-          </li>
-          <li class="work">
-            <span class="work-no">07</span>
-            <div class="work-body">
-              <h3 class="work-title">原创 AI 歌曲《铅字山河》</h3>
-              <p class="work-meta-line">歌词 + 编曲构思 · AI 音乐辅助创作 · 合作署名：吴润泽、匡锐健</p>
-              <p class="work-text">以「铅字」意象致敬新闻与出版，用新工具表达老主题——创作本身就是一场与传统对话的尝试。</p>
-              <p class="work-note">Award · 「党报里的中国」原创 AI 歌曲 — 三等奖</p>
-              
-            </div>
-            <div class="work-meta">
-              <span class="tag">AI 创作</span>
-              <time>—</time>
-            </div>
-          </li>
-          <li class="work">
-            <span class="work-no">08</span>
-            <div class="work-body">
-              <h3 class="work-title">英语短片《The Hot-Dry Noodle Index》</h3>
-              <p class="work-meta-line">2026「外研社 · 国才杯」英语组短视频赛项（主题「数说中国」）· 2026-10-08 定稿 · 团队作品 · 本人担任剪辑</p>
-              <p class="work-text">以一碗热干面 50 年的价格史与购买力反转，呈现中国发展变迁。约 3 分钟、中英双语字幕；本人负责全片剪辑、节奏与字幕包装。</p>
-              <figure class="work-video">
-                <video controls preload="none" playsinline width="1280" height="720"
-                       poster="assets/video/hotdrynoodle-clip-poster.webp">
-                  <source src="assets/video/hotdrynoodle-clip.mp4" type="video/mp4">
-                  你的浏览器不支持内嵌视频，可<a href="assets/video/hotdrynoodle-clip.mp4">直接打开片段</a>。
-                </video>
-                <figcaption><b>片段节选 · 1:04</b><span>全片约 3 分钟</span></figcaption>
-              </figure>
-              <p class="work-note">Award · 「外研社 · 国才杯」短视频赛项 湖北省决赛 — 铜奖（2026-10-25）</p>
-              
-            </div>
-            <div class="work-meta">
-              <span class="tag">视频剪辑</span>
-              <time>2026-10-08</time>
-            </div>
-          </li>
-          <li class="work">
-            <span class="work-no">09</span>
-            <div class="work-body">
-              <h3 class="work-title">《从书架到货架！湖北高校 57 项优质成果“打包”寻对接》</h3>
-              <p class="work-meta-line">极目新闻（湖北日报传媒集团）· 2026-10-16 发布 · 本人负责撰稿与现场拍摄</p>
-              <p class="work-text">报道湖北高校 57 项优质成果集中“打包”寻找对接的现场。本人承担稿件撰写与现场拍摄，稿件经带教老师李碗容修改后发布；网页版署名为「极目新闻记者 李碗容 / 实习生 谢天荩 匡锐健 / 通讯员 姜胜来」。</p>
-              
-              <p class="work-links"><a href="https://www.ctdsb.net/c1673_202610/2880930.html" target="_blank" rel="noopener noreferrer">极目阅读原文 ↗</a></p>
-            </div>
-            <div class="work-meta">
-              <span class="tag">视频报道</span>
-              <time>2026-10-16</time>
-            </div>
-          </li>
-          <li class="work">
-            <span class="work-no">10</span>
-            <div class="work-body">
-              <h3 class="work-title">极目新闻「极目育见」视频号 · 短视频 5 条</h3>
-              <p class="work-meta-line">极目新闻「极目育见」视频号 · 2026-09 至 2026-10 · 本人制作 · 署名「实习生 匡锐健」等</p>
-              <p class="work-text">为极目新闻「极目育见」视频号制作 5 条短视频：《来听华科学子唱歌！一首首歌曲带你重回青春校园》（华中科技大学青春歌会，10-18 武汉，24 秒）；《“科技红娘”让技术走出实验室！楚才汇智·高校科技成果转化对接专场》（活动 10-15，报道 10-16 发布，15 秒）；《湖北艾灸火出圈，飞行 24 小时的疲惫被一枚眼罩缓解》（世界技能大赛·湖北蕲艾，2026-09-25 发布，19 秒）；《华科大校合唱团快闪亮相教学楼》（华中科技大学校合唱团秋日快闪，10-23 武汉，28 秒）；《杨叔子全集》编纂出版启动（华中科技大学，10-28 武汉，29 秒）。后两条署名「极目新闻实习生 匡锐健 朱若君 谢天荩」。</p>
-              
-              
-            </div>
-            <div class="work-meta">
-              <span class="tag">短视频</span>
-              <time>2026-09—10</time>
-            </div>
-          </li>
-          <li class="work">
-            <span class="work-no">11</span>
-            <div class="work-body">
-              <h3 class="work-title">《读懂先生，读懂华科大：〈杨叔子全集〉编纂启动，六卷十七本预计明年出版》</h3>
-              <p class="work-meta-line">极目新闻（湖北日报传媒集团）· 2026-10-28 发布 · 本人负责撰稿</p>
-              <p class="work-text">报道中国科学院院士、原华中理工大学校长杨叔子先生的《杨叔子全集》编纂出版启动会（2026-10-28，华中科技大学），六卷十七本预计明年出版。本人承担稿件撰写；署名为「极目新闻记者 李碗容 / 实习生 谢天荩 朱若君 匡锐健 / 通讯员 黄双子」。</p>
-              
-              <p class="work-links"><a href="https://www.ctdsb.net/c1673_202610/2890641.html" target="_blank" rel="noopener noreferrer">极目阅读原文 ↗</a></p>
-            </div>
-            <div class="work-meta">
-              <span class="tag">报道</span>
-              <time>2026-10-28</time>
-            </div>
-          </li>
-          <li class="work">
-            <span class="work-no">12</span>
-            <div class="work-body">
-              <h3 class="work-title">AI 视频系列「四大天王 VS 畸王龙」· 抖音账号「Ray.」</h3>
-              <p class="work-meta-line">AI 生成视频 · 抖音账号「Ray.」（抖音号 95568538139）· 合集更新至 6 集</p>
-              <p class="work-text">用 AI 生成影像制作的「AI 真实版」怪兽对战系列（#侏罗纪世界 #霸王龙 #AI）。抖音账号「Ray.」粉丝 3 → 3,207、累计获赞 8.5 万、系列 6 集合计播放 328.1 万、单条最高播放 221.0 万、6 集里 4 集播放破 10 万（数据截至 2026-11-28，仍在增长）。</p>
-              <figure class="work-video">
-                <video controls preload="none" playsinline width="1280" height="720"
-                       poster="assets/video/ray-compare-poster.webp">
-                  <source src="assets/video/ray-compare.mp4" type="video/mp4">
-                  你的浏览器不支持内嵌视频，可<a href="assets/video/ray-compare.mp4">直接打开这一条</a>。
-                </video>
-                <figcaption><b>单集成片 · 画质增强对比（同一镜头处理前后）</b><span>00:21 · 1.0 MB</span></figcaption>
-              </figure>
-            </div>
-            <div class="work-meta">
-              <span class="tag">AI 视频</span>
-              <time>2026-11</time>
-            </div>
-          </li>
-          <li class="work">
-            <span class="work-no">13</span>
-            <div class="work-body">
-              <h3 class="work-title">「返家乡」红石榴宣讲实践</h3>
-              <p class="work-meta-line">材料部组长 · 2026.01 — 2026.02</p>
-              <p class="work-text">统筹宣讲材料全链路：问卷设计与数据统计、案例筛选与内容整理，让宣讲既有依据也有温度。</p>
-              <p class="work-note">获返家乡宣讲实习证明</p>
-              
-            </div>
-            <div class="work-meta">
-              <span class="tag">社会实践</span>
-              <time>2026.01—02</time>
-            </div>
-          </li>
-          <li class="work">
-            <span class="work-no">14</span>
-            <div class="work-body">
-              <h3 class="work-title">新闻情报助手（News Intel）· 本地新闻情报系统</h3>
-              <p class="work-meta-line">借助 AI 完成 · Flask + SQLite 单机 · 约 20 个核心模块 · 139 条自动化测试 · 引文回原文命中率 84% · 2026-11</p>
-              <p class="work-text">RSS 自动采集 → 四道判据去重 → 关键词监测 → AI 八项结构化分析 → 事件聚合 → 资料库。核心是「可核查」：每个字段强制原文引证、脚本逐字回原文校验，对不上整条丢弃；重要性评分由代码加权复算，证据不足即返回「无法判断」。实测入库 968 篇、AI 分析 1015 次；单篇分析成本约 0.015 元。</p>
-              <figure class="work-video">
-                <video controls preload="none" playsinline width="1280" height="720"
-                       poster="assets/video/news-intel-poster.webp">
-                  <source src="assets/news-intel-promo.mp4" type="video/mp4">
-                  你的浏览器不支持内嵌视频，可<a href="assets/news-intel-promo.mp4">直接打开宣传片</a>。
-                </video>
-                <figcaption><b>宣传片 · 45 秒</b><span>3.4 MB</span></figcaption>
-              </figure>
-            </div>
-            <div class="work-meta">
-              <span class="tag">借助 AI 完成</span>
-              <time>2026-11</time>
-            </div>
-          </li>
-          <li class="work">
-            <span class="work-no">15</span>
-            <div class="work-body">
-              <h3 class="work-title">3D 立体书科普视频自动化 Skill（《地球科学漫谈》）</h3>
-              <p class="work-meta-line">独立设计 · Three.js + Puppeteer + FFmpeg + 16 轨 CC0 声景 · 已量产 5 期 · 跨模型复刻至 DeepSeek · 2026-11</p>
-              <p class="work-text">针对科普视频制作成本高、画风难统一的痛点，沉淀端到端 3D 立体书科普视频生产 Skill：覆盖跨页剧本、程序化纸艺 3D 场景、WebGL 破页上浮防穿模、Catmull-Rom 摇臂特写运镜、-16 LUFS 声景混音与自动抽帧质检，实现完全离线、零生图配额依赖的稳定产出。基于同一套 Skill 已量产《地球科学漫谈》EP.01–EP.05 共 5 期 1080p 30fps 完整短片，并将整套规范复刻至 DeepSeek 跑通成片，验证工作流的标准化与跨模型可复用性。</p>
-              <div class="work-video-pair">
+        <p class="section-note">共 13 组代表作品，按 AI 工具与工作流、AIGC 与影像创作、新闻采写与新媒体三类整理。</p>
+
+        <div class="work-group">
+          <header class="work-group-head">
+            <h3 class="work-group-title"><span>I</span>AI 工具与工作流</h3>
+            <p class="work-group-meta">AI Tools &amp; Workflows · 03</p>
+          </header>
+          <ol class="works">
+            <li class="work">
+              <span class="work-no">01</span>
+              <div class="work-body">
+                <h4 class="work-title">广电求职助手 · 广播电视学 JD 匹配与岗位规划工具</h4>
+                <p class="work-meta-line">产品设计与借助 AI 完成 · 纯前端零后端（HTML/CSS/JS + localStorage）· 7 大方向 16 个岗位 · 92 条自动化测试 · 2026-12</p>
+                <p class="work-text">面向广播电视学同学的纯本地求职辅助工具，涵盖「匹配评分」「能力地图」「岗位推荐」「经历档案」四模块。针对传统关键词匹配容易虚高的问题，设计能力匹配与硬门槛分离评分及单模块专注深度模型，避免命中单词即显示 100% 准备度；支持免填经历直查 7 大方向 16 个岗位能力地图、2-1-3 领奖台推荐排序、按企业品牌色一键导出 A4 定制简历，并提供「前 10 字优势关键词版」BOSS 直聘打招呼文案。纯浏览器本地运行、不上传个人经历，兼顾分享包双击与网页在线直接使用。</p>
                 <figure class="work-video">
                   <video controls preload="none" playsinline width="1280" height="720"
-                         poster="assets/video/earth-popup-gemini-poster.webp">
-                    <source src="assets/video/earth-popup-gemini.mp4" type="video/mp4">
-                    你的浏览器不支持内嵌视频，可<a href="assets/video/earth-popup-gemini.mp4">直接打开 Gemini 版成片</a>。
+                         poster="assets/video/rtv-career-guide-poster.webp">
+                    <source src="assets/video/rtv-career-guide.mp4" type="video/mp4">
+                    你的浏览器不支持内嵌视频，可<a href="assets/video/rtv-career-guide.mp4">直接打开使用指导视频</a>。
                   </video>
-                  <figcaption><b>Gemini 产出 · EP.05《撒哈拉沙尘如何养活亚马逊》</b><span>01:48 · 10.6 MB</span></figcaption>
+                  <figcaption><b>功能与使用指导 · 3D 界面动效演示（无配音）</b><span>00:46 · 3.5 MB</span></figcaption>
                 </figure>
+                <p class="work-links"><a href="rtv-career/" target="_blank" rel="noopener noreferrer">在线体验 广电求职助手 ↗</a></p>
+              </div>
+              <div class="work-meta">
+                <span class="tag">借助 AI 完成</span>
+                <time>2026-12</time>
+              </div>
+            </li>
+            <li class="work">
+              <span class="work-no">02</span>
+              <div class="work-body">
+                <h4 class="work-title">3D 立体书科普视频自动化 Skill（《地球科学漫谈》）</h4>
+                <p class="work-meta-line">独立设计 · Three.js + Puppeteer + FFmpeg + 16 轨 CC0 声景 · 已量产 5 期 · 跨模型复刻至 DeepSeek · 2026-11</p>
+                <p class="work-text">针对科普视频制作成本高、画风难统一的痛点，沉淀端到端 3D 立体书科普视频生产 Skill：覆盖跨页剧本、程序化纸艺 3D 场景、WebGL 破页上浮防穿模、Catmull-Rom 摇臂特写运镜、-16 LUFS 声景混音与自动抽帧质检，实现完全离线、零生图配额依赖的稳定产出。基于同一套 Skill 已量产《地球科学漫谈》EP.01–EP.05 共 5 期 1080p 30fps 完整短片，并将整套规范复刻至 DeepSeek 跑通成片，验证工作流的标准化与跨模型可复用性。</p>
+                <div class="work-video-pair">
+                  <figure class="work-video">
+                    <video controls preload="none" playsinline width="1280" height="720"
+                           poster="assets/video/earth-popup-gemini-poster.webp">
+                      <source src="assets/video/earth-popup-gemini.mp4" type="video/mp4">
+                      你的浏览器不支持内嵌视频，可<a href="assets/video/earth-popup-gemini.mp4">直接打开 Gemini 版成片</a>。
+                    </video>
+                    <figcaption><b>Gemini 产出 · EP.05《撒哈拉沙尘如何养活亚马逊》</b><span>01:48 · 10.6 MB</span></figcaption>
+                  </figure>
+                  <figure class="work-video">
+                    <video controls preload="none" playsinline width="1280" height="720"
+                           poster="assets/video/earth-popup-deepseek-poster.webp">
+                      <source src="assets/video/earth-popup-deepseek.mp4" type="video/mp4">
+                      你的浏览器不支持内嵌视频，可<a href="assets/video/earth-popup-deepseek.mp4">直接打开 DeepSeek 版成片</a>。
+                    </video>
+                    <figcaption><b>DeepSeek 复刻 · EP.02《假如地球停止自转 24 小时》</b><span>01:41 · 8.3 MB</span></figcaption>
+                  </figure>
+                </div>
+                <p class="work-note">同一套 Skill 跨模型复刻对比：左侧为 Gemini 原生工作流产出，右侧为迁移至 DeepSeek 后的独立复刻成片，画风、翻页防穿模与声景标准保持一致。</p>
+              </div>
+              <div class="work-meta">
+                <span class="tag">AI Skill</span>
+                <time>2026-11</time>
+              </div>
+            </li>
+            <li class="work">
+              <span class="work-no">03</span>
+              <div class="work-body">
+                <h4 class="work-title">新闻情报助手（News Intel）· 本地新闻情报系统</h4>
+                <p class="work-meta-line">借助 AI 完成 · Flask + SQLite 单机 · 约 20 个核心模块 · 139 条自动化测试 · 引文回原文命中率 84% · 2026-11</p>
+                <p class="work-text">RSS 自动采集 → 四道判据去重 → 关键词监测 → AI 八项结构化分析 → 事件聚合 → 资料库。核心是「可核查」：每个字段强制原文引证、脚本逐字回原文校验，对不上整条丢弃；重要性评分由代码加权复算，证据不足即返回「无法判断」。实测入库 968 篇、AI 分析 1015 次；单篇分析成本约 0.015 元。</p>
                 <figure class="work-video">
                   <video controls preload="none" playsinline width="1280" height="720"
-                         poster="assets/video/earth-popup-deepseek-poster.webp">
-                    <source src="assets/video/earth-popup-deepseek.mp4" type="video/mp4">
-                    你的浏览器不支持内嵌视频，可<a href="assets/video/earth-popup-deepseek.mp4">直接打开 DeepSeek 版成片</a>。
+                         poster="assets/video/news-intel-poster.webp">
+                    <source src="assets/news-intel-promo.mp4" type="video/mp4">
+                    你的浏览器不支持内嵌视频，可<a href="assets/news-intel-promo.mp4">直接打开宣传片</a>。
                   </video>
-                  <figcaption><b>DeepSeek 复刻 · EP.02《假如地球停止自转 24 小时》</b><span>01:41 · 8.3 MB</span></figcaption>
+                  <figcaption><b>宣传片 · 45 秒</b><span>3.4 MB</span></figcaption>
                 </figure>
               </div>
-              <p class="work-note">同一套 Skill 跨模型复刻对比：左侧为 Gemini 原生工作流产出，右侧为迁移至 DeepSeek 后的独立复刻成片，画风、翻页防穿模与声景标准保持一致。</p>
-            </div>
-            <div class="work-meta">
-              <span class="tag">AI Skill</span>
-              <time>2026-11</time>
-            </div>
-          </li>
-          <li class="work">
-            <span class="work-no">16</span>
-            <div class="work-body">
-              <h3 class="work-title">广电求职助手 · 广播电视学 JD 匹配与岗位规划工具</h3>
-              <p class="work-meta-line">产品设计与借助 AI 完成 · 纯前端零后端（HTML/CSS/JS + localStorage）· 7 大方向 16 个岗位 · 92 条自动化测试 · 2026-12</p>
-              <p class="work-text">面向广播电视学同学的纯本地求职辅助工具，涵盖「匹配评分」「能力地图」「岗位推荐」「经历档案」四模块。针对传统关键词匹配容易虚高的问题，设计能力匹配与硬门槛分离评分及单模块专注深度模型，避免命中单词即显示 100% 准备度；支持免填经历直查 7 大方向 16 个岗位能力地图、2-1-3 领奖台推荐排序、按企业品牌色一键导出 A4 定制简历，并提供「前 10 字优势关键词版」BOSS 直聘打招呼文案。纯浏览器本地运行、不上传个人经历，兼顾分享包双击与网页在线直接使用。</p>
-              <figure class="work-video">
-                <video controls preload="none" playsinline width="1280" height="720"
-                       poster="assets/video/rtv-career-guide-poster.webp">
-                  <source src="assets/video/rtv-career-guide.mp4" type="video/mp4">
-                  你的浏览器不支持内嵌视频，可<a href="assets/video/rtv-career-guide.mp4">直接打开使用指导视频</a>。
-                </video>
-                <figcaption><b>功能与使用指导 · 3D 界面动效演示（无配音）</b><span>00:46 · 3.5 MB</span></figcaption>
-              </figure>
-              <p class="work-links"><a href="rtv-career/" target="_blank" rel="noopener noreferrer">在线体验 广电求职助手 ↗</a></p>
-            </div>
-            <div class="work-meta">
-              <span class="tag">借助 AI 完成</span>
-              <time>2026-12</time>
-            </div>
-          </li>
-        </ol>
+              <div class="work-meta">
+                <span class="tag">借助 AI 完成</span>
+                <time>2026-11</time>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="work-group">
+          <header class="work-group-head">
+            <h3 class="work-group-title"><span>II</span>AIGC 与影像创作</h3>
+            <p class="work-group-meta">AIGC &amp; Video · 05</p>
+          </header>
+          <ol class="works">
+            <li class="work">
+              <span class="work-no">04</span>
+              <div class="work-body">
+                <h4 class="work-title">AI 视频系列「四大天王 VS 畸王龙」· 抖音账号「Ray.」</h4>
+                <p class="work-meta-line">AI 生成视频 · 抖音账号「Ray.」（抖音号 95568538139）· 合集更新至 6 集</p>
+                <p class="work-stat"><b>328.1 万</b><span>6 集累计播放 · 单条最高 221.0 万 · 粉丝 3,207</span></p>
+                <p class="work-text">用 AI 生成影像制作的「AI 真实版」怪兽对战系列（#侏罗纪世界 #霸王龙 #AI）。抖音账号「Ray.」粉丝 3 → 3,207、累计获赞 8.5 万、系列 6 集合计播放 328.1 万、单条最高播放 221.0 万、6 集里 4 集播放破 10 万（数据截至 2026-11-28，仍在增长）。</p>
+                <figure class="work-video">
+                  <video controls preload="none" playsinline width="1280" height="720"
+                         poster="assets/video/ray-compare-poster.webp">
+                    <source src="assets/video/ray-compare.mp4" type="video/mp4">
+                    你的浏览器不支持内嵌视频，可<a href="assets/video/ray-compare.mp4">直接打开这一条</a>。
+                  </video>
+                  <figcaption><b>单集成片 · 画质增强对比（同一镜头处理前后）</b><span>00:21 · 1.0 MB</span></figcaption>
+                </figure>
+              </div>
+              <div class="work-meta">
+                <span class="tag">AI 视频</span>
+                <time>2026-11</time>
+              </div>
+            </li>
+            <li class="work">
+              <span class="work-no">05</span>
+              <div class="work-body">
+                <h4 class="work-title">《山月记》AIGC 短片</h4>
+                <p class="work-meta-line">14 分镜 · AI 生图 + AI 配音 + 人工剪辑 · 全流程独立完成</p>
+                <p class="work-text">从文学文本出发完成分镜设计，用 AI 工具生成视觉与声音，再以人工剪辑把控节奏与叙事。作品在技术与表达之间找到平衡，完成一次完整的「AI 辅助创作」实验。</p>
+                <figure class="work-video">
+                  <video controls preload="none" playsinline width="1280" height="720"
+                         poster="assets/video/shanyueji-clip-poster.webp">
+                    <source src="assets/video/shanyueji-clip.mp4" type="video/mp4">
+                    你的浏览器不支持内嵌视频，可<a href="assets/video/shanyueji-clip.mp4">直接打开片段</a>。
+                  </video>
+                  <figcaption><b>片段节选 · 2:20</b><span>全片 7:45</span></figcaption>
+                </figure>
+                <p class="work-note">Award · 「AIGC For Future」全球挑战赛 — 二等奖（Second Prize）· 此前获亚太区三等奖</p>
+              </div>
+              <div class="work-meta">
+                <span class="tag">AIGC 影像</span>
+                <time>—</time>
+              </div>
+            </li>
+            <li class="work">
+              <span class="work-no">06</span>
+              <div class="work-body">
+                <h4 class="work-title">英语短片《The Hot-Dry Noodle Index》</h4>
+                <p class="work-meta-line">2026「外研社 · 国才杯」英语组短视频赛项（主题「数说中国」）· 2026-10-08 定稿 · 团队作品 · 本人担任剪辑</p>
+                <p class="work-text">以一碗热干面 50 年的价格史与购买力反转，呈现中国发展变迁。约 3 分钟、中英双语字幕；本人负责全片剪辑、节奏与字幕包装。</p>
+                <figure class="work-video">
+                  <video controls preload="none" playsinline width="1280" height="720"
+                         poster="assets/video/hotdrynoodle-clip-poster.webp">
+                    <source src="assets/video/hotdrynoodle-clip.mp4" type="video/mp4">
+                    你的浏览器不支持内嵌视频，可<a href="assets/video/hotdrynoodle-clip.mp4">直接打开片段</a>。
+                  </video>
+                  <figcaption><b>片段节选 · 1:04</b><span>全片约 3 分钟</span></figcaption>
+                </figure>
+                <p class="work-note">Award · 「外研社 · 国才杯」短视频赛项 湖北省决赛 — 铜奖（2026-10-25）</p>
+              </div>
+              <div class="work-meta">
+                <span class="tag">视频剪辑</span>
+                <time>2026-10-08</time>
+              </div>
+            </li>
+            <li class="work">
+              <span class="work-no">07</span>
+              <div class="work-body">
+                <h4 class="work-title">AI 短剧《华科大故事》· 即梦短剧</h4>
+                <p class="work-meta-line">学生工作处 新闻中心 · 2026.11— · 参与第 6 集制作</p>
+                <p class="work-text">参与 AI 短剧《华科大故事》（即梦短剧）制作。</p>
+                <figure class="work-figure">
+                  <img src="assets/xuegongchu-xinwen-zhongxin-still.webp"
+                       srcset="assets/xuegongchu-xinwen-zhongxin-still-800.webp 800w, assets/xuegongchu-xinwen-zhongxin-still.webp 1600w"
+                       sizes="(max-width: 860px) 92vw, 640px" width="1600" height="909"
+                       loading="lazy" decoding="async"
+                       alt="AI 短剧《华科大故事》第 6 集画面：人物眼镜上映出「在offer来临之」字样">
+                  <figcaption>剧照 · AI 短剧《华科大故事》第 6 集 · 采访页面片段。作品参赛中，视频暂不公开。</figcaption>
+                </figure>
+              </div>
+              <div class="work-meta">
+                <span class="tag">AI 短剧</span>
+                <time>2026.11—</time>
+              </div>
+            </li>
+            <li class="work">
+              <span class="work-no">08</span>
+              <div class="work-body">
+                <h4 class="work-title">原创 AI 歌曲《铅字山河》</h4>
+                <p class="work-meta-line">歌词 + 编曲构思 · AI 音乐辅助创作 · 合作署名：吴润泽、匡锐健</p>
+                <p class="work-text">以「铅字」意象致敬新闻与出版，用新工具表达老主题——创作本身就是一场与传统对话的尝试。</p>
+                <p class="work-note">Award · 「党报里的中国」原创 AI 歌曲 — 三等奖</p>
+              </div>
+              <div class="work-meta">
+                <span class="tag">AI 创作</span>
+                <time>—</time>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="work-group">
+          <header class="work-group-head">
+            <h3 class="work-group-title"><span>III</span>新闻采写与新媒体</h3>
+            <p class="work-group-meta">Journalism &amp; Media · 05</p>
+          </header>
+          <ol class="works">
+            <li class="work">
+              <span class="work-no">09</span>
+              <div class="work-body">
+                <h4 class="work-title">《再评祁连：没什么好委屈，补救遮掩不了错判》</h4>
+                <p class="work-meta-line">曹林教授公众号「吐槽青年博士」· 2026-10-11 发布 · 署名「吐槽青年出品 匡锐健」</p>
+                <p class="work-stat"><b>1.6 万+</b><span>公众号浏览量</span></p>
+                <p class="work-text">评祁连县腾学生宿舍安置游客事件。围绕当地「补救已到位、不必再苛责」的说法，逐条追问：被腾出来的是学生宿舍、成本落到了谁身上、为什么应急选项里总先动学生。文章从县内可用公共空间、应急方案与成本分担三条线展开，梳理「谁的成本」这一判断标准。</p>
+                <p class="work-note">推荐语 · 曹林：「有自己的背景调查视角」</p>
+                <p class="work-links"><a href="https://mp.weixin.qq.com/s/2GOHwMTH1j2Uz0FCnje7uA" target="_blank" rel="noopener noreferrer">WeChat 阅读原文 ↗</a></p>
+              </div>
+              <div class="work-meta">
+                <span class="tag">新闻评论</span>
+                <time>2026-10-11</time>
+              </div>
+            </li>
+            <li class="work">
+              <span class="work-no">10</span>
+              <div class="work-body">
+                <h4 class="work-title">《7年5轮诉讼、176位船民：一张“便条”引发的拉锯战 | 红星深度》</h4>
+                <p class="work-meta-line">实习生署名 · 参与实地采访与素材收集 · 红星新闻深度频道 2026-04-10 刊发</p>
+                <p class="work-text">报道由红星新闻记者胡闲鹤采写，本人以实习生身份参与实地采访与素材收集，刊发后经腾讯新闻、上游新闻等多家转载。另外独立完成东湖游船收购纠纷、武汉纺织工人等现场采访。</p>
+                <figure class="work-figure work-figure--narrow">
+                  <img src="assets/hongxing-depth-2026-04-10.webp" width="340" height="542"
+                       loading="lazy" decoding="async"
+                       alt="红星新闻深度频道 2026-04-10 报道版面截图，署名为红星新闻记者 胡闲鹤 / 实习生 吴润泽 匡锐健">
+                  <figcaption>报道版面 · 红星新闻深度频道 2026-04-10</figcaption>
+                </figure>
+              </div>
+              <div class="work-meta">
+                <span class="tag">新闻采写</span>
+                <time>2026-04-10</time>
+              </div>
+            </li>
+            <li class="work">
+              <span class="work-no">11</span>
+              <div class="work-body">
+                <h4 class="work-title">极目新闻实习作品合集（署名报道 2 篇 ·「极目育见」短视频 5 条）</h4>
+                <p class="work-meta-line">极目新闻（湖北日报传媒集团）· 2026-09 至 2026-10 · 撰稿、现场拍摄与短视频制作 · 署名「实习生 匡锐健」等</p>
+                <p class="work-text">署名报道 2 篇：①《从书架到货架！湖北高校 57 项优质成果“打包”寻对接》（2026-10-16 发布，承担撰稿与现场拍摄，经带教老师李碗容修改后发布，署名「极目新闻记者 李碗容 / 实习生 谢天荩 匡锐健 / 通讯员 姜胜来」）；②《读懂先生，读懂华科大：〈杨叔子全集〉编纂启动，六卷十七本预计明年出版》（2026-10-28 发布，承担稿件撰写，署名「极目新闻记者 李碗容 / 实习生 谢天荩 朱若君 匡锐健 / 通讯员 黄双子」）。</p>
+                <p class="work-text">「极目育见」视频号短视频 5 条：《来听华科学子唱歌！一首首歌曲带你重回青春校园》（10-18，24 秒）；《“科技红娘”让技术走出实验室！楚才汇智·高校科技成果转化对接专场》（10-16 发布，15 秒）；《湖北艾灸火出圈，飞行 24 小时的疲惫被一枚眼罩缓解》（09-25 发布，19 秒）；《华科大校合唱团快闪亮相教学楼》（10-23，28 秒）；《杨叔子全集》编纂出版启动（10-28，29 秒）。后两条署名「极目新闻实习生 匡锐健 朱若君 谢天荩」。</p>
+                <p class="work-links"><a href="https://www.ctdsb.net/c1673_202610/2880930.html" target="_blank" rel="noopener noreferrer">极目原文 · 从书架到货架 ↗</a><span class="work-links-sep">·</span><a href="https://www.ctdsb.net/c1673_202610/2890641.html" target="_blank" rel="noopener noreferrer">极目原文 · 杨叔子全集 ↗</a></p>
+              </div>
+              <div class="work-meta">
+                <span class="tag">融媒实习</span>
+                <time>2026.09—10</time>
+              </div>
+            </li>
+            <li class="work">
+              <span class="work-no">12</span>
+              <div class="work-body">
+                <h4 class="work-title">公众号「围坐闲谈」</h4>
+                <p class="work-meta-line">主理人 · 独立运营 · 2026.05—09 已发布署名文章 6 篇</p>
+                <p class="work-text">从零运营的个人公众号：独立完成选题、撰稿、排版与数据复盘，策划「开卷」文化观察与「折角」影视评论两个栏目，以真诚表达连接同龄人。</p>
+                <p class="work-note">6 篇系列署名文章 · 1万+ 单篇最高阅读</p>
+                <p class="work-links"><a href="https://mp.weixin.qq.com/" target="_blank" rel="noopener noreferrer">WeChat 公众号「围坐闲谈」 ↗</a></p>
+              </div>
+              <div class="work-meta">
+                <span class="tag">新媒体运营</span>
+                <time>2026.05—09</time>
+              </div>
+            </li>
+            <li class="work">
+              <span class="work-no">13</span>
+              <div class="work-body">
+                <h4 class="work-title">特稿《褚志元》（采写中）</h4>
+                <p class="work-meta-line">新闻采写课特稿 · 2026.09—10 采写 · 独立采写 · 采访已完成，成稿中</p>
+                <p class="work-text">南昌起义首批女兵褚志元（1910—1940，江西高安人）人物特稿。独立完成史料考辨与采访提纲，电话采访高安党史地方志办与南昌八一起义纪念馆，并赴江西高安黄沙岗镇南山村走访褚氏族人与村中长者、赴南昌八一起义纪念馆实地采访。</p>
+              </div>
+              <div class="work-meta">
+                <span class="tag">人物特稿</span>
+                <time>2026.09—10</time>
+              </div>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -978,6 +962,12 @@
             <h3 class="xp-title">湘潭市雨湖区委巡察办公室</h3>
             <p class="xp-sub">政务见习生</p>
             <p class="xp-text">巡察文件与整改材料整理，会议材料撰写，问题线索表格汇总。</p>
+          </li>
+          <li class="xp">
+            <p class="xp-year">2026.01—02</p>
+            <h3 class="xp-title">「返家乡」红石榴宣讲实践</h3>
+            <p class="xp-sub">材料部组长 · 获返家乡宣讲实习证明</p>
+            <p class="xp-text">统筹宣讲材料全链路：问卷设计与数据统计、案例筛选与内容整理，让宣讲既有依据也有温度。</p>
           </li>
           <li class="xp">
             <p class="xp-year">2026.04—05</p>
