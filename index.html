@@ -470,6 +470,13 @@
   .honor-year { font-size: 11px; letter-spacing: .1em; color: var(--muted); font-variant-numeric: tabular-nums; }
   .honor-title { margin: 0; font-size: 15.5px; line-height: 1.5; font-weight: 700; }
   .honor-note { margin: 5px 0 0; font-size: 13px; line-height: 1.65; color: #4c5149; }
+  .honor-certs { margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 14px; }
+  .honor-cert { margin: 0; width: 240px; max-width: 100%; }
+  .honor-cert--portrait { width: 175px; }
+  .honor-cert a { display: block; }
+  .honor-cert img { display: block; width: 100%; height: auto; border: 1px solid var(--hair); transition: opacity .15s; }
+  .honor-cert a:hover img { opacity: .88; }
+  .honor-cert figcaption { margin: 6px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
 
   .contact-list { list-style: none; margin: 0; padding: 0; max-width: 640px; }
   .contact-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 15px 0; border-top: 1px solid var(--hair); }
@@ -1030,6 +1037,20 @@
             <div>
               <h3 class="honor-title">「AIGC For Future」全球挑战赛 · 二等奖（Second Prize）</h3>
               <p class="honor-note">《山月记》AIGC 短片 · 此前获亚太区三等奖</p>
+              <div class="honor-certs">
+                <figure class="honor-cert">
+                  <a href="assets/cert-aigc-global2.webp" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/cert-aigc-global2.webp" srcset="assets/cert-aigc-global2-700.webp 700w, assets/cert-aigc-global2.webp 1400w" sizes="240px" loading="lazy" alt="2026 全球数字经济创新大赛 AIGC For Future 全球挑战赛国际二等奖证书">
+                  </a>
+                  <figcaption>全球总决赛 · 国际二等奖</figcaption>
+                </figure>
+                <figure class="honor-cert">
+                  <a href="assets/cert-aigc-apac3.webp" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/cert-aigc-apac3.webp" srcset="assets/cert-aigc-apac3-700.webp 700w, assets/cert-aigc-apac3.webp 1400w" sizes="240px" loading="lazy" alt="2026 全球数字经济创新大赛 AIGC For Future 亚太区三等奖证书">
+                  </a>
+                  <figcaption>亚太区 · 三等奖</figcaption>
+                </figure>
+              </div>
             </div>
           </li>
           <li class="honor">
@@ -1044,13 +1065,28 @@
             <div>
               <h3 class="honor-title">「外研社·国才杯」英语组短视频赛项 · 湖北省决赛 铜奖</h3>
               <p class="honor-note">《The Hot-Dry Noodle Index》，团队作品，本人剪辑</p>
+              <div class="honor-certs">
+                <figure class="honor-cert">
+                  <a href="assets/hotdrynoodle-cert.webp" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/hotdrynoodle-cert.webp" srcset="assets/hotdrynoodle-cert-800.webp 800w, assets/hotdrynoodle-cert.webp 1600w" sizes="240px" loading="lazy" alt="2026 外研社·国才杯湖北赛区英语组短视频赛项铜奖证书">
+                  </a>
+                  <figcaption>湖北赛区铜奖（证书编号 EAV26616C00000046B）</figcaption>
+                </figure>
+              </div>
             </div>
           </li>
           <li class="honor">
             <span class="honor-year">2026</span>
             <div>
               <h3 class="honor-title">校优秀学生干部奖学金 / 自强奋进奖学金</h3>
-              
+              <div class="honor-certs">
+                <figure class="honor-cert honor-cert--portrait">
+                  <a href="assets/cert-ziqiang.webp" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/cert-ziqiang.webp" srcset="assets/cert-ziqiang-700.webp 700w, assets/cert-ziqiang.webp 1206w" sizes="175px" loading="lazy" alt="自强奋进奖学金荣誉证书">
+                  </a>
+                  <figcaption>自强奋进奖学金</figcaption>
+                </figure>
+              </div>
             </div>
           </li>
           <li class="honor">
@@ -1058,20 +1094,34 @@
             <div>
               <h3 class="honor-title">华中科技大学「青梧英才」团学骨干训练营 · 优秀营员</h3>
               <p class="honor-note">2025–2026 学年度 · 共青团华中科技大学委员会（2026 年 12 月）</p>
-              <figure class="work-figure work-figure--narrow">
-                <img src="assets/qingwu-cert.webp"
-                     srcset="assets/qingwu-cert-600.webp 600w, assets/qingwu-cert.webp 1200w"
-                     sizes="(max-width: 720px) 70vw, 300px"
-                     loading="lazy"
-                     alt="2025-2026 学年度华中科技大学青梧英才团学骨干训练营优秀营员荣誉证书（共青团华中科技大学委员会，2026 年 12 月）">
-              </figure>
+              <div class="honor-certs">
+                <figure class="honor-cert honor-cert--portrait">
+                  <a href="assets/qingwu-cert.webp" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/qingwu-cert.webp" srcset="assets/qingwu-cert-600.webp 600w, assets/qingwu-cert.webp 1200w" sizes="175px" loading="lazy" alt="2025-2026 学年度华中科技大学青梧英才团学骨干训练营优秀营员荣誉证书">
+                  </a>
+                  <figcaption>「青梧英才」优秀营员</figcaption>
+                </figure>
+              </div>
             </div>
           </li>
           <li class="honor">
             <span class="honor-year">2025</span>
             <div>
               <h3 class="honor-title">2025 年度优秀共青团员 · 校团委组织部「月度之星」</h3>
-              
+              <div class="honor-certs">
+                <figure class="honor-cert honor-cert--portrait">
+                  <a href="assets/cert-tuan.webp" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/cert-tuan.webp" srcset="assets/cert-tuan-700.webp 700w, assets/cert-tuan.webp 1206w" sizes="175px" loading="lazy" alt="2025 年度优秀共青团员荣誉证书">
+                  </a>
+                  <figcaption>2025 年度优秀共青团员</figcaption>
+                </figure>
+                <figure class="honor-cert">
+                  <a href="assets/cert-yuedu.webp" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/cert-yuedu.webp" srcset="assets/cert-yuedu-700.webp 700w, assets/cert-yuedu.webp 1400w" sizes="240px" loading="lazy" alt="校团委组织部月度之星荣誉证书">
+                  </a>
+                  <figcaption>校团委组织部「月度之星」</figcaption>
+                </figure>
+              </div>
             </div>
           </li>
         </ul>
